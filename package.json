@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
+    "test": "node --test",
 
    
     "build:frontend": "cd Frontend && npm install && npm run build && cd .. && rm -rf dist && cp -r Frontend/dist ./dist",

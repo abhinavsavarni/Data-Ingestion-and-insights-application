@@ -2,7 +2,7 @@ import crypto from 'crypto';
 
 /**
  * Verify Shopify webhook signature
- * @param {string} body - Raw request body
+ * @param {string|Buffer} body - Raw request body, exactly as received
  * @param {string} signature - X-Shopify-Hmac-Sha256 header
  * @param {string} secret - Webhook secret
  * @returns {boolean} - Whether signature is valid
@@ -38,7 +38,8 @@ export function webhookVerificationMiddleware(req, res, next) {
     return next();
   }
 
-  if (!verifyWebhookSignature(req.body, signature, webhookSecret)) {
+  // Shopify signs the raw bytes, so use rawBody (set in index.js) and not the parsed req.body
+  if (!verifyWebhookSignature(req.rawBody, signature, webhookSecret)) {
     console.error('Invalid webhook signature');
     return res.status(401).json({ error: 'Unauthorized' });
   }
