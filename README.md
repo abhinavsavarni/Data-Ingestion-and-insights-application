@@ -156,7 +156,7 @@ CREATE TABLE events (
 
 ---
 
-## ⚠ Known Limitations / Assumptions
+## ⚠ Known limitations
 
 - **Webhook verification** must use raw body parsing. Current implementation may require adjustments.
 
